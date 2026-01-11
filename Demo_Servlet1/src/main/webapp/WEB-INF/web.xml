@@ -1,0 +1,12 @@
+<web-app>
+<!-- servlet configurtion-->
+    <servlet>
+        <servlet-name>date</servlet-name> (logical name)
+ <servlet-class>com.itp.servlet.MyDateServlet</servlet-class> </servlet> (fully qualified servlet classname)
+
+<!-- servlet mapping/linking with url-->
+    <servlet-mapping>
+        <servlet-name>date</servlet-name> 
+<url-pattern>/first</url-pattern> </servlet-mapping> (end word of request url)
+</web-app>
+

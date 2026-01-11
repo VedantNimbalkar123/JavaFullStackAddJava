@@ -1,0 +1,13 @@
+package com.bookstore.servlet;
+
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+
+/**
+ * Servlet implementation class AddToCartServlet
+ */
+@WebServlet("/AddToCartServlet")
+public class AddToCartServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+}

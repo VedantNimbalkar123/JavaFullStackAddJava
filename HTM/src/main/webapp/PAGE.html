@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>FORM</title>
+
+<style>
+#con{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+form{
+    border: 1px solid #ccc;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="con">
+<h1>Test Input</h1>
+
+<form action="test_input" method="get">
+
+<label>Enter your name:</label><br/>
+<input type="text" name="f1"/><br/><br/>
+
+<label>Favorite Colors:</label><br/>
+<input type="checkbox" name="clr" value="Red"> Red<br/>
+<input type="checkbox" name="clr" value="Orange"> Orange<br/>
+<input type="checkbox" name="clr" value="Green"> Green<br/><br/>
+
+<label>Browser:</label><br/>
+<input type="radio" name="browser" value="Chrome"> Chrome<br/>
+<input type="radio" name="browser" value="Firefox"> Firefox<br/><br/>
+
+<label>City:</label><br/>
+<select name="myselect">
+  <option value="Nagpur">Nagpur</option>
+  <option value="Pune">Pune</option>
+  <option value="Mumbai">Mumbai</option>
+</select><br/><br/>
+
+<label>Description:</label><br/>
+<textarea name="info"></textarea><br/><br/>
+
+<input type="submit" value="Submit"/>
+
+</form>
+
+
+</body>
+</html>

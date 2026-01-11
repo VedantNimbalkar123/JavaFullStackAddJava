@@ -1,0 +1,73 @@
+package com.itp.servlet;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+public class EmployeeSearchServlet extends HttpServlet{
+
+	
+	private static final long serialVersionUID = 1L;
+	 private static final String GET_EMP_BY_ENO="SELECT ID,NAME,SAL,JOB FROM EMPLOYEE WHERE ID=?";
+	    @Override
+	    public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+	        //get PrintWriter
+	        PrintWriter pw=res.getWriter();
+	        //set response content type
+	        res.setContentType("text/html");
+	        //read form data
+	        String eno = req.getParameter("eno");
+
+	        if (eno == null || eno.trim().isEmpty()) {
+	            res.setContentType("text/html");
+	            pw.println("<h2 style='color:red;text-align:center'>Employee number is required</h2>");
+	            return;
+	        }
+
+	        int no = Integer.parseInt(eno);
+	        //write JDBC code
+	        try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			} catch (ClassNotFoundException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+	        try(Connection con=DriverManager.getConnection("jdbc:mysql://localhost:3306/db1", "root", "Root");
+	    			
+	        	    PreparedStatement ps=con.prepareStatement(GET_EMP_BY_ENO)){
+	        	    if(ps!=null)
+	        	        ps.setInt(1, no);
+	        	    try(ResultSet rs=ps.executeQuery()){
+	        	        if(rs!=null) {
+	        	            if(rs.next()) {
+	        	                pw.println("<h1 style='color:blue;text-align:center'> Employee Details are </h1>");
+	        	                pw.println("<b> Employee number:: "+rs.getInt(1)+"</b> <br>");
+	        	                pw.println("<b> Employee name:: "+rs.getString(2)+"</b><br>");
+	        	                pw.println("<b> Employee Desg:: "+rs.getString(4)+"</b><br>");
+	        	                pw.println("<b> Employee Salary:: "+rs.getFloat(3)+"</b><br>");
+	        	               
+	        	            }//if
+	        	            else {
+	        	                pw.println("<h1 style='color:red;text-align:center'> Employee Not Found </h1>");
+	        	            }//else
+	        	        }//if
+	        	    }//try
+	        
+	        
+	        
+	        
+} catch (SQLException e) {
+	// TODO Auto-generated catch block
+	e.printStackTrace();
+}
+	    }
+}

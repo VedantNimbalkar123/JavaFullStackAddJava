@@ -1,0 +1,11 @@
+package dao;
+
+import java.util.List;
+
+import pojo.Employee;
+
+public interface IEmployeeDAO {
+     List<Employee> getEmployeeDetails(String deptid,String beginDate,String endDate);
+     
+     
+}

@@ -1,0 +1,64 @@
+package pages;
+
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import pojos.User;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.SQLException;
+
+import dao.UserDaoImpl;
+
+
+@WebServlet(urlPatterns="/validate",loadOnStartup=1)
+public class LoginServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+	UserDaoImpl u;
+	
+	public void init() throws ServletException {
+		try {
+			u=new UserDaoImpl();
+		} catch (ClassNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (SQLException e) {
+			throw new ServletException("err in init"+getClass().getName(),e);
+			
+		}
+		
+	}
+
+	
+	public void destroy() {
+		// TODO Auto-generated method stub
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.setContentType("text/html");
+		PrintWriter pw=response.getWriter();
+		String mail=request.getParameter("em");
+		String pass=request.getParameter("pass");
+		try {
+			User user=u.validateUser(mail, pass);
+			if(user==null)
+			{
+				pw.print("<h3> invalid login,please retry </h3>");
+			}
+			else
+				pw.print("<h3> login succesfull </h3>");
+			pw.print("<h5> validated user details::"+user+"</h5>");
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			throw new ServletException("err in init"+getClass().getName(),e); 
+		}
+		
+		
+		
+	}
+
+}

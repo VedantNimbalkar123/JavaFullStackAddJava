@@ -1,0 +1,46 @@
+package com.itp.servlet;
+
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+/**
+ * Servlet implementation class Second
+ */
+@WebServlet(urlPatterns={"/Second","/Third"},loadOnStartup=2)
+public class Second extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    
+    public Second() {
+        super();
+        // TODO Auto-generated constructor stub
+    }
+
+	
+	public void init(ServletConfig config) throws ServletException {
+		System.out.println("init() Second");
+	}
+
+	
+	public void destroy() {
+		
+	}
+
+	
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		System.out.println("doGet() Second");
+	}
+
+	
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		doGet(request, response);
+	}
+
+}

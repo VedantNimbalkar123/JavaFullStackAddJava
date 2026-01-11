@@ -1,0 +1,46 @@
+package com.bookstore.servlet;
+
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.sql.Connection;
+import java.util.ArrayList;
+import java.util.List;
+
+
+@WebServlet("/BookList")
+public class BookListServlet<BookList> extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+	
+		 List<BookList> list = new ArrayList<>();
+
+	        try (Connection con = DBUtil.getConnection();
+	             Statement st = con.createStatement();
+	             ResultSet rs = st.executeQuery("SELECT * FROM book")) {
+
+	            while (rs.next()) {
+	                Book b = new Book(
+	                    rs.getInt("book_id"),
+	                    rs.getString("title"),
+	                    rs.getString("author"),
+	                    rs.getDouble("price")
+	                );
+	                list.add(b);
+	            }
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        }
+
+	        req.setAttribute("books", list);
+	        req.getRequestDispatcher("books.jsp").forward(req, res)
+	
+
+}
+}

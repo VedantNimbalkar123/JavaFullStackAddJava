@@ -1,0 +1,9 @@
+127.0.0.1 - - [07/Jan/2026:12:10:14 +0530] "GET / HTTP/1.1" 404 752
+127.0.0.1 - - [07/Jan/2026:12:10:14 +0530] "GET /LayeredApplication_using_servlet/validate HTTP/1.1" 405 752
+127.0.0.1 - - [07/Jan/2026:12:10:15 +0530] "GET /favicon.ico HTTP/1.1" 404 763
+127.0.0.1 - - [07/Jan/2026:12:11:14 +0530] "GET / HTTP/1.1" 404 752
+127.0.0.1 - - [07/Jan/2026:12:11:15 +0530] "GET /LayeredApplication_using_servlet/validate HTTP/1.1" 405 752
+127.0.0.1 - - [07/Jan/2026:12:23:09 +0530] "GET /LayeredApplication_using_servlet/ HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jan/2026:12:23:19 +0530] "POST /LayeredApplication_using_servlet/validate HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jan/2026:15:14:08 +0530] "GET / HTTP/1.1" 404 752
+127.0.0.1 - - [07/Jan/2026:15:14:08 +0530] "GET /LayeredApplication_using_servlet/ HTTP/1.1" 304 -

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<form action=" EmployeeSearchServlet searchEmployee" method="GET">
+  <table bgcolor="cyan" align="center">
+    <tr>
+      <td>Employee number:: </td>
+      <td><input type="text" name="eno"> </td>
+    </tr>
+    <tr>
+      <td><input type="submit" value="searchDetails"> </td>
+      <td><input type="reset" value="cancel"> </td>
+    </tr>
+  </table>
+</form>
+</body>
+</html>
