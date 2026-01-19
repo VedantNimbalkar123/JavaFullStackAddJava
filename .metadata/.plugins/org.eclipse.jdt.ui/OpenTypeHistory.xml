@@ -2,4 +2,6 @@
 <typeInfoHistroy>
     <typeInfo handle="=DAO_JDBC_LAYER_ARCHITECTURE_STUD/src&lt;dao{IStudentDAO.java[IStudentDAO" modifiers="513" timestamp="1765805724416"/>
     <typeInfo handle="=BookWebApp1/C:\/Program Files\/Apache Software Foundation\/Tomcat 10.1\/lib\/servlet-api.jar=/javadoc_location=/https:\/\/jakarta.ee\/specifications\/servlet\/6.0\/apidocs\/jakarta.servlet\/=/=/owner.project.facets=/jst.web=/&lt;jakarta.servlet.http(HttpServlet.class[HttpServlet" modifiers="1057" timestamp="1764716260000"/>
+    <typeInfo handle="=LayeredApplication_using_servlet2_Extended_Version/src\/main\/java&lt;dao{ITopicDao.java[ITopicDao" modifiers="513" timestamp="1768194558273"/>
+    <typeInfo handle="=LayeredApplication_using_servlet2_Extended_Version/src\/main\/java&lt;dao{ITutorialDao.java[ITutorialDao" modifiers="513" timestamp="1768201870644"/>
 </typeInfoHistroy>

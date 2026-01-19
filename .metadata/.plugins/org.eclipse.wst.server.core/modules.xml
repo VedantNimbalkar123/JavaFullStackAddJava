@@ -3,4 +3,5 @@
   <module moduleId="org.eclipse.jst.jee.server:LayeredApplication_using_servlet" serverId="Tomcat v10.1 Server at localhost"/>
   <module moduleId="org.eclipse.jst.jee.server:AnnotationFirstWebApplication" serverId="Tomcat v10.1 Server at localhost"/>
   <module moduleId="org.eclipse.jst.jee.server:HTML_to_Servlet_communcation_using_link" serverId="Tomcat v10.1 Server at localhost"/>
+  <module moduleId="org.eclipse.jst.jee.server:EmployeeSearchServlet2" serverId="Tomcat v10.1 Server at localhost"/>
 </modules>
